@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane id="AnchorPane" prefHeight="550.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.HomePageController">
+    
+    <VBox layoutX="14.0" layoutY="14.0" prefHeight="520.0" prefWidth="620.0" spacing="15.0" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
+        
+        <GridPane prefHeight="130.0" prefWidth="620.0">
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="200.0" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            </rowConstraints>
+
+            <Label text="ID Karyawan" GridPane.rowIndex="0" />
+            <Label text="Nama Lengkap" GridPane.rowIndex="1" />
+            <Label text="Tanggal Masuk" GridPane.rowIndex="2" />
+            <Label text="Status Aktif" GridPane.rowIndex="3" />
+
+            <TextField fx:id="inputID" promptText="Cth: K001" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <TextField fx:id="inputNama" promptText="Masukkan Nama" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <DatePicker fx:id="inputTanggalMasuk" promptText="Pilih Tanggal" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <CheckBox fx:id="inputStatusAktif" text="Aktif Bekerja" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+        </GridPane>
+        
+        <HBox alignment="TOP_LEFT" prefHeight="30.0" spacing="10.0">
+            <Button fx:id="btnAdd" mnemonicParsing="false" onAction="#handleAddKaryawan" prefWidth="80.0" text="Add" />
+            <Button fx:id="btnEdit" mnemonicParsing="false" onAction="#handleEditKaryawan" prefWidth="80.0" text="Edit" />
+            <Button fx:id="btnDelete" mnemonicParsing="false" onAction="#handleDeleteKaryawan" prefWidth="80.0" text="Delete" />
+        </HBox>
+        
+        <TableView fx:id="tabelKaryawan" prefHeight="300.0">
+            <columns>
+                <TableColumn fx:id="kolomID" prefWidth="100.0" text="ID Karyawan" />
+                <TableColumn fx:id="kolomNama" prefWidth="200.0" text="Nama" />
+                <TableColumn fx:id="kolomTanggalMasuk" prefWidth="150.0" text="Tgl Masuk" />
+                <TableColumn fx:id="kolomStatusAktif" prefWidth="150.0" text="Status Aktif" />
+            </columns>
+        </TableView>
+        
+    </VBox>
+</AnchorPane>
